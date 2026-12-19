@@ -161,3 +161,26 @@ h1 small {
 .edited {
   color: #92400e;
 }
+
+/*favorite part*/
+#posts li {
+  position: relative;
+}
+
+.favorite {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: white;
+  color: #1f2937;
+  border: 1px solid #1f2937;
+  font-size: 24px;
+  line-height: 1;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.favorite.active {
+  color: #dc2626;
+  border-color: #dc2626;
+}

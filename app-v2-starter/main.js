@@ -5,6 +5,13 @@ form.addEventListener("submit", submitForm);
 cancelButton.addEventListener("click", resetForm);
 
 // TODO Step 1: on "input" of searchInput, call showPosts
+searchInput.addEventListener("input", showPosts);
+sortSelect.addEventListener("change", showPosts);
+mineInput.addEventListener("change", showPosts);
+liveInput.addEventListener("change", toggleLive);
+favoritesInput.addEventListener("change", showPosts);
+textInput.addEventListener("input", updateTextCount);
+
 // TODO Step 2: on "change" of sortSelect, call showPosts
 // TODO Step 3: on "change" of mineInput, call showPosts
 // TODO Step 5: on "change" of liveInput, call toggleLive

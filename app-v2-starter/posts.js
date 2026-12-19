@@ -14,6 +14,31 @@ function createButton(text, className, onClick) {
   return button;
 }
 
+function getFavorites() {
+  return JSON.parse(localStorage.getItem("newsFavorites") || "[]");
+}
+
+function saveFavorites(favorites) {
+  localStorage.setItem("newsFavorites", JSON.stringify(favorites));
+}
+
+
+//toggle the favorite
+function toggleFavorite(id) {
+  const favorites = getFavorites();
+
+  if (favorites.includes(id)) {
+    const updatedFavorites = favorites.filter((favoriteId) => favoriteId !== id);
+    saveFavorites(updatedFavorites);
+  } else {
+    favorites.push(id);
+    saveFavorites(favorites);
+  }
+
+  showPosts();
+}
+
+
 function createPost(post) {
   const item = document.createElement("li");
   const date = new Date(post.createdAt).toLocaleString();
@@ -22,8 +47,30 @@ function createPost(post) {
   // TODO Step 4: if post.updatedAt is not the same as post.createdAt,
   // add a <span class="edited"> with the text " · edited" to info.
 
-  item.append(createElement("h3", post.title), createElement("p", post.text), info);
+  if (post.updatedAt !== post.createdAt) {
+    const editSpan = createElement("span", " . edited");
+    editSpan.classList.add("edited");
+    info.append(editSpan);
+  }
 
+  item.append(
+    createElement("h3", post.title),
+    createElement("p", post.text),
+    info,
+  );
+
+  //favorite part
+  const favorites = getFavorites();
+  const isFavorite = favorites.includes(post.id);
+
+  const favoriteButton = createButton(
+    isFavorite ? "♥" : "♡",
+    isFavorite ? "favorite active" : "favorite",
+    () => toggleFavorite(post.id),
+  );
+
+  item.append(favoriteButton);
+///
   if (getKeys()[post.id]) {
     const actions = document.createElement("div");
     actions.className = "actions";
@@ -51,6 +98,14 @@ function renderPosts(posts) {
 
   // TODO Step 3: set countBox.textContent to "Showing 3 of 12 posts".
   // 3 is posts.length, 12 is allPosts.length. If allPosts is empty, use "".
+  if (allPosts.length === 0) {
+    countBox.textContent ='';
+  }
+  else {
+    countBox.textContent =`Showing ${posts.length} of ${allPosts.length} posts`;
+  }
+
+
 
   posts.forEach((post) => list.append(createPost(post)));
 }
@@ -59,12 +114,37 @@ function renderPosts(posts) {
 function getVisiblePosts() {
   let posts = [...allPosts];
 
+  
   // TODO Step 1: keep only the posts whose title includes the search text.
   // Use searchInput.value, trim() and toLowerCase() on both sides.
 
+  posts= posts.filter((post) => {
+    const trimTitle = post.title.trim().toLowerCase();
+    const trimValue = searchInput.value.trim().toLowerCase();   //هنا يسوي سيرتش بكل الحالات سواء لور كيس او ابر كيس يطلع كل الريزولتس
+
+    return trimTitle.includes(trimValue);
+  } );
   // TODO Step 2: sort the posts by createdAt. The value of sortSelect is "newest" or "oldest".
 
+  console.log(sortSelect.value);
+  
+  if (sortSelect.value === 'newest') {
+     posts.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)); 
+  }
+  else {
+     posts.sort((a,b) => new Date(a.createdAt) - new Date(b.createdAt)); 
+
+  }
   // TODO Step 3: if mineInput.checked, keep only the posts with a key in getKeys().
+  if (mineInput.checked) {
+    posts = posts.filter((p) => getKeys()[p.id]);
+    
+  }
+  //favorite check
+  if (favoritesInput.checked) {
+  const favorites = getFavorites();
+  posts = posts.filter((post) => favorites.includes(post.id));
+  }
 
   return posts;
 }

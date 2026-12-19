@@ -39,7 +39,9 @@ function startEdit(post) {
   titleInput.value = post.title;
   textInput.value = post.text;
   // TODO Step 6: call updateTextCount()
+  updateTextCount();
   titleInput.focus();
+ 
 }
 
 function resetForm() {
@@ -54,10 +56,12 @@ function resetForm() {
   textInput.value = "";
   formMessage.textContent = "";
   // TODO Step 6: call updateTextCount()
+  updateTextCount();
 }
 
 function updateTextCount() {
   // TODO: textCount.textContent = "120 / 500" (the length of the text and textInput.maxLength)
+  textCount.textContent = `${textInput.value.length} / ${textInput.maxLength}`;
 }
 
 async function renamePost(post) {

@@ -14,6 +14,7 @@ const searchInput = document.getElementById("search");
 const sortSelect = document.getElementById("sort");
 const mineInput = document.getElementById("mine");
 const liveInput = document.getElementById("live");
+const favoritesInput = document.getElementById("favorites");
 const countBox = document.getElementById("count");
 const statusBox = document.getElementById("status");
 const list = document.getElementById("posts");
